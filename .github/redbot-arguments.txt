@@ -1,5 +1,5 @@
 Red V3
-Current Version: 3.5.24
+Current Version: 3.5.25
 
 usage: redbot <instance_name> [arguments]
 
@@ -13,12 +13,17 @@ options:
   -h, --help            show this help message and exit
   --version, -V         Show Red's current version
   --debuginfo           Show debug information.
+  --enable-debug-events
+                        Enable discord.py raw socket events
+                        (on_socket_raw_receive and on_socket_raw_send). This
+                        may reduce the bot's performance significantly.
   --list-instances      List all instance names setup with 'redbot-setup'
   --edit                Edit the instance. This can be done without console
                         interaction by passing --no-prompt and arguments that
                         you want to change (available arguments: --edit-
                         instance-name, --edit-data-path, --copy-data, --owner,
-                        --token, --prefix).
+                        --token, --prefix, --enable-privileged-intent,
+                        --disable-privileged-intent).
   --edit-instance-name EDIT_INSTANCE_NAME
                         New name for the instance. This argument only works
                         with --edit argument passed.
@@ -81,14 +86,25 @@ options:
                         Set the maximum number of messages to store in the
                         internal message cache.
   --no-message-cache    Disable the internal message cache.
+  --enable-privileged-intent {presences,members,message_content}, --disable-privileged-intent {presences,members,message_content}
+                        Run Red with the specified privileged intent
+                        enabled/disabled. Go to https://docs.discord.red/en/st
+                        able/intents.html#intents-intents for more details
+                        about each privileged intent and what disabling it
+                        does.This flag can be used multiple times to specify
+                        multiple intents to enable/disable.
   --disable-intent {guilds,members,moderation,bans,emojis,emojis_and_stickers,expressions,integrations,webhooks,invites,voice_states,presences,messages,guild_messages,dm_messages,reactions,guild_reactions,dm_reactions,typing,guild_typing,dm_typing,message_content,guild_scheduled_events,auto_moderation,auto_moderation_configuration,auto_moderation_execution,polls,guild_polls,dm_polls}
-                        Unsupported flag that allows disabling the given
-                        intent. Currently NOT SUPPORTED (and not covered by
-                        our version guarantees) as Red is not prepared to work
-                        without all intents. Go to https://discordpy.readthedo
-                        cs.io/en/v2.7.1/api.html#discord.Intents to see what
-                        each intent does. This flag can be used multiple times
-                        to specify multiple intents.
+                        Unsupported flag that allows disabling the given non-
+                        privileged intent. Currently NOT SUPPORTED (and not
+                        covered by our version guarantees) as Red is not
+                        prepared to work without all intents. Go to https://di
+                        scordpy.readthedocs.io/en/v2.7.1/api.html#discord.Inte
+                        nts to see what each intent does. This flag can be
+                        used multiple times to specify multiple intents.
+                        Passing privileged intents to this flag is deprecated
+                        since version 3.5.25and will be removed in Red 3.6.0,
+                        use --disable-privileged-intent for privileged intents
+                        instead.
   --force-rich-logging  Forcefully enables the Rich logging handlers. This is
                         normally enabled for supported active terminals.
   --force-disable-rich-logging
