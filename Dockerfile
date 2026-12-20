@@ -20,6 +20,9 @@ RUN groupadd -r -g $RED_GID ${RED_USER} && \
 # Keep extra apt caches to speed up subsequent builds
 RUN rm -f /etc/apt/apt.conf.d/docker-clean; echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache
 
+# redbot-update looks for its binary in sysconfig's default scripts dir (/usr/local/bin),
+# not the --user one, so Red crashes on start whenever an update is available.
+# Symlink it so the lookup succeeds.
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
    --mount=type=cache,target=/var/lib/apt,sharing=locked \
    --mount=type=cache,target=${RED_HOME}/.cache/pip,sharing=locked,uid=${RED_UID},gid=${RED_GID} \
@@ -27,6 +30,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
    apt update && \
    apt --no-install-recommends -y install build-essential git units tini && \
    su $RED_USER -c "python -m pip install --user -r ${RED_HOME}/requirements.txt" && \
+   ln -sfv ${RED_HOME}/.local/bin/redbot-update /usr/local/bin/redbot-update && \
    apt remove -y build-essential && \
    apt autoremove -y
 
